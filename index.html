@@ -3,107 +3,182 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paul Reutzel — Academic Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=DM+Mono:wght@300&display=swap" rel="stylesheet" />
+  <title>Paul Reutzel — Finance Projects</title>
+  <meta name="description" content="Selected finance projects by Paul Reutzel: fixed income, investment strategy and financial modeling." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    :root {
+      --text: #111;
+      --muted: #6b6b6b;
+      --line: #e6e6e6;
+      --accent: #1f3a5f;
+    }
+
     body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
       background: #fff;
-      color: #000;
-      font-family: 'EB Garamond', Georgia, serif;
-      max-width: 600px;
+      line-height: 1.5;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 4rem 1.5rem 6rem;
+      padding: 5rem 1.5rem 5rem;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header { margin-bottom: 3rem; }
+    header { margin-bottom: 3.5rem; }
+    h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+    header p { color: var(--muted); margin-top: 0.35rem; }
 
-    h1 {
-      font-size: 1.9rem;
-      font-weight: 400;
-      margin-bottom: 0.3rem;
-    }
-
-    header p {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: #888;
-      letter-spacing: 0.05em;
-    }
-
-    section { margin-top: 2.5rem; }
-
+    section { margin-bottom: 2.75rem; }
     h2 {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      font-weight: 300;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #888;
-      margin-bottom: 0.5rem;
-    }
-
-    ul { list-style: none; border-top: 1px solid #000; }
-    li { border-bottom: 1px solid #ddd; }
-
-    a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0;
-      text-decoration: none;
-      color: #000;
-      font-size: 1rem;
-    }
-
-    a:hover { text-decoration: underline; }
-
-    .ext {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.6rem;
-      color: #aaa;
+      font-size: 0.75rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--text);
     }
+
+    ul { list-style: none; }
+    li { border-bottom: 1px solid var(--line); }
+
+    a.file {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      color: var(--text);
+      text-decoration: none;
+    }
+    a.file:hover .name { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    .meta {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .tag {
+      display: inline-block;
+      min-width: 3.2em;
+      text-align: center;
+      margin-left: 0.6rem;
+      padding: 0.1rem 0.4rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    footer { margin-top: 4rem; font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
 
   <header>
     <h1>Paul Reutzel</h1>
-    <p>MSc Finance · Nova School of Business & Economics · 2025–2026</p>
+    <p>Selected projects in asset &amp; portfolio management</p>
   </header>
 
-  <section>
-    <h2>Fixed Income</h2>
-    <ul>
-      <li><a href="Yield%20Curve%20Analysis.pdf" download>Yield Curve Analysis <span class="ext">PDF</span></a></li>
-      <li><a href="Bond%20Immunization%20Strategy.pdf" download>Bond Immunization Strategy <span class="ext">PDF</span></a></li>
-    </ul>
-  </section>
+  <main id="projects"></main>
 
-  <section>
-    <h2>Investment Philosophies</h2>
-    <ul>
-      <li><a href="Passive%20Screening%20Strategy%20Report.pdf" download>Passive Screening Strategy <span class="ext">PDF</span></a></li>
-      <li><a href="Contrarian%20Investment%20Pitch.pdf" download>Contrarian Investment Pitch — UiPath <span class="ext">PDF</span></a></li>
-      <li><a href="Fund%20Outperformance%20Analysis.pdf" download>Fund Outperformance Analysis <span class="ext">PDF</span></a></li>
-    </ul>
-  </section>
+  <footer>All files are available for download.</footer>
 
-  <section>
-    <h2>Financial Modeling</h2>
-    <ul>
-      <li><a href="Trading%20Strategy%20Prospect.pdf" download>Trading Strategy Prospectus <span class="ext">PDF</span></a></li>
-      <li><a href="Trading%20Strategy%20Analysis.zip" download>Trading Strategy Analysis <span class="ext">ZIP</span></a></li>
-      <li><a href="Tesla%20Investment%20Report.zip" download>Tesla Investment Report <span class="ext">ZIP</span></a></li>
-      <li><a href="Portfolio%20Choice%20and%20Performance%20Analysis.zip" download>Portfolio Choice & Performance Analysis <span class="ext">ZIP</span></a></li>
-      <li><a href="Value%20Driver%20and%20Profitability%20Analysis.xlsx" download>Value Driver & Profitability Analysis <span class="ext">XLSX</span></a></li>
-      <li><a href="CCC%20and%20Liquidity%20Analysis%20H%26M.xlsx" download>CCC & Liquidity Analysis — H&M <span class="ext">XLSX</span></a></li>
-    </ul>
-  </section>
+  <script>
+    // ---------------------------------------------------------------
+    // Settings
+    // ---------------------------------------------------------------
+    const REPO = "reutzelpaul/reutzelpaul.github.io";
 
+    // Optional: nicer titles and categories for known files.
+    // Files that are not listed here still appear, under "Other Projects",
+    // with the file name (without extension) as title.
+    const KNOWN = {
+      "Yield Curve Analysis.pdf":                        ["Fixed Income", "Yield Curve Analysis"],
+      "Bond Immunization Strategy.pdf":                  ["Fixed Income", "Bond Immunization Strategy"],
+      "Passive Screening Strategy Report.pdf":           ["Investment Strategy", "Passive Screening Strategy"],
+      "Contrarian Investment Pitch.pdf":                 ["Investment Strategy", "Contrarian Investment Pitch — UiPath"],
+      "Fund Outperformance Analysis.pdf":                ["Investment Strategy", "Fund Outperformance Analysis"],
+      "Portfolio Choice and Performance Analysis.zip":   ["Portfolio Management", "Portfolio Choice & Performance Analysis"],
+      "Trading Strategy Prospect.pdf":                   ["Portfolio Management", "Trading Strategy Prospectus"],
+      "Trading Strategy Analysis.zip":                   ["Portfolio Management", "Trading Strategy Analysis"],
+      "Tesla Investment Report.zip":                     ["Financial Modeling", "Tesla Investment Report"],
+      "Value Driver and Profitability Analysis.xlsx":    ["Financial Modeling", "Value Driver & Profitability Analysis"],
+      "CCC and Liquidity Analysis H&M.xlsx":             ["Financial Modeling", "CCC & Liquidity Analysis — H&M"]
+    };
+
+    // Order of the sections on the page.
+    const CATEGORY_ORDER = ["Portfolio Management", "Investment Strategy", "Fixed Income", "Financial Modeling", "Other Projects"];
+
+    // Website files that should never be listed as downloads.
+    const HIDDEN_EXT = ["html", "htm", "css", "js", "md", "json", "yml", "yaml", "ico", "txt", "xml"];
+    const HIDDEN_NAMES = ["CNAME", "LICENSE"];
+
+    // ---------------------------------------------------------------
+
+    const ext = n => (n.includes(".") ? n.split(".").pop().toLowerCase() : "");
+    const stripExt = n => n.replace(/\.[^.]+$/, "");
+    const isDownload = n =>
+      !n.startsWith(".") && !n.startsWith("_") &&
+      !HIDDEN_NAMES.includes(n) && !HIDDEN_EXT.includes(ext(n));
+
+    function fmtSize(bytes) {
+      if (!bytes) return "";
+      if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+      return (bytes / 1024 / 1024).toFixed(1) + " MB";
+    }
+
+    function el(tag, attrs = {}, text) {
+      const e = document.createElement(tag);
+      Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function render(files) {
+      const groups = {};
+      files.filter(f => isDownload(f.name)).forEach(f => {
+        const [cat, title] = KNOWN[f.name] || ["Other Projects", stripExt(f.name)];
+        (groups[cat] = groups[cat] || []).push({ ...f, title });
+      });
+
+      const cats = Object.keys(groups).sort((a, b) => {
+        const ia = CATEGORY_ORDER.indexOf(a), ib = CATEGORY_ORDER.indexOf(b);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+      });
+
+      const main = document.getElementById("projects");
+      main.textContent = "";
+
+      cats.forEach(cat => {
+        const section = el("section");
+        section.appendChild(el("h2", {}, cat));
+        const ul = el("ul");
+        groups[cat].sort((a, b) => a.title.localeCompare(b.title)).forEach(f => {
+          const a = el("a", { class: "file", href: encodeURIComponent(f.name), download: "" });
+          a.appendChild(el("span", { class: "name" }, f.title));
+          const meta = el("span", { class: "meta" }, fmtSize(f.size));
+          meta.appendChild(el("span", { class: "tag" }, ext(f.name).toUpperCase() || "FILE"));
+          a.appendChild(meta);
+          const li = el("li");
+          li.appendChild(a);
+          ul.appendChild(li);
+        });
+        section.appendChild(ul);
+        main.appendChild(section);
+      });
+    }
+
+    // Show the known files immediately, then replace with the live list from GitHub.
+    render(Object.keys(KNOWN).map(name => ({ name })));
+
+    fetch("https://api.github.com/repos/" + REPO + "/contents")
+      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then(items => render(items.filter(i => i.type === "file")))
+      .catch(() => { /* keep the fallback list */ });
+  </script>
 </body>
 </html>
