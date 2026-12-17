@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paul Reutzel — Finance Projects</title>
+  <title>Paul Reutzel — Selected Research and Projects</title>
   <meta name="description" content="Selected finance projects by Paul Reutzel: fixed income, investment strategy and financial modeling." />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,20 +28,9 @@
 
     header { margin-bottom: 3.5rem; }
     h1 { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
-    header p { color: var(--muted); margin-top: 0.35rem; }
+    h1 .sub { font-weight: 400; color: var(--muted); }
 
-    section { margin-bottom: 2.75rem; }
-    h2 {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--text);
-    }
-
-    ul { list-style: none; }
+    ul { list-style: none; border-top: 1px solid var(--text); }
     li { border-bottom: 1px solid var(--line); }
 
     a.file {
@@ -79,8 +68,7 @@
 <body>
 
   <header>
-    <h1>Paul Reutzel</h1>
-    <p>Selected projects in asset &amp; portfolio management</p>
+    <h1>Paul Reutzel <span class="sub">Selected research and projects</span></h1>
   </header>
 
   <main id="projects"></main>
@@ -93,25 +81,23 @@
     // ---------------------------------------------------------------
     const REPO = "reutzelpaul/reutzelpaul.github.io";
 
-    // Optional: nicer titles and categories for known files.
-    // Files that are not listed here still appear, under "Other Projects",
+    // Optional: nicer titles for known files, in the order they appear on the page.
+    // Files that are not listed here still appear (at the end, alphabetically),
     // with the file name (without extension) as title.
     const KNOWN = {
-      "Yield Curve Analysis.pdf":                        ["Fixed Income", "Yield Curve Analysis"],
-      "Bond Immunization Strategy.pdf":                  ["Fixed Income", "Bond Immunization Strategy"],
-      "Passive Screening Strategy Report.pdf":           ["Investment Strategy", "Passive Screening Strategy"],
-      "Contrarian Investment Pitch.pdf":                 ["Investment Strategy", "Contrarian Investment Pitch — UiPath"],
-      "Fund Outperformance Analysis.pdf":                ["Investment Strategy", "Fund Outperformance Analysis"],
-      "Portfolio Choice and Performance Analysis.zip":   ["Portfolio Management", "Portfolio Choice & Performance Analysis"],
-      "Trading Strategy Prospect.pdf":                   ["Portfolio Management", "Trading Strategy Prospectus"],
-      "Trading Strategy Analysis.zip":                   ["Portfolio Management", "Trading Strategy Analysis"],
-      "Tesla Investment Report.zip":                     ["Financial Modeling", "Tesla Investment Report"],
-      "Value Driver and Profitability Analysis.xlsx":    ["Financial Modeling", "Value Driver & Profitability Analysis"],
-      "CCC and Liquidity Analysis H&M.xlsx":             ["Financial Modeling", "CCC & Liquidity Analysis — H&M"]
+      "Portfolio Choice and Performance Analysis.zip":   "Portfolio Choice & Performance Analysis",
+      "Trading Strategy Prospect.pdf":                   "Trading Strategy Prospectus",
+      "Trading Strategy Analysis.zip":                   "Trading Strategy Analysis",
+      "Fund Outperformance Analysis.pdf":                "Fund Outperformance Analysis",
+      "Passive Screening Strategy Report.pdf":           "Passive Screening Strategy",
+      "Contrarian Investment Pitch.pdf":                 "Contrarian Investment Pitch — UiPath",
+      "Yield Curve Analysis.pdf":                        "Yield Curve Analysis",
+      "Bond Immunization Strategy.pdf":                  "Bond Immunization Strategy",
+      "Tesla Investment Report.zip":                     "Tesla Investment Report",
+      "Value Driver and Profitability Analysis.xlsx":    "Value Driver & Profitability Analysis",
+      "CCC and Liquidity Analysis H&M.xlsx":             "CCC & Liquidity Analysis — H&M"
     };
-
-    // Order of the sections on the page.
-    const CATEGORY_ORDER = ["Portfolio Management", "Investment Strategy", "Fixed Income", "Financial Modeling", "Other Projects"];
+    const ORDER = Object.keys(KNOWN);
 
     // Website files that should never be listed as downloads.
     const HIDDEN_EXT = ["html", "htm", "css", "js", "md", "json", "yml", "yaml", "ico", "txt", "xml"];
@@ -139,41 +125,33 @@
     }
 
     function render(files) {
-      const groups = {};
-      files.filter(f => isDownload(f.name)).forEach(f => {
-        const [cat, title] = KNOWN[f.name] || ["Other Projects", stripExt(f.name)];
-        (groups[cat] = groups[cat] || []).push({ ...f, title });
-      });
+      const list = files
+        .filter(f => isDownload(f.name))
+        .map(f => ({ ...f, title: KNOWN[f.name] || stripExt(f.name) }))
+        .sort((a, b) => {
+          const ia = ORDER.indexOf(a.name), ib = ORDER.indexOf(b.name);
+          return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a.title.localeCompare(b.title);
+        });
 
-      const cats = Object.keys(groups).sort((a, b) => {
-        const ia = CATEGORY_ORDER.indexOf(a), ib = CATEGORY_ORDER.indexOf(b);
-        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+      const ul = el("ul");
+      list.forEach(f => {
+        const a = el("a", { class: "file", href: encodeURIComponent(f.name), download: "" });
+        a.appendChild(el("span", { class: "name" }, f.title));
+        const meta = el("span", { class: "meta" }, fmtSize(f.size));
+        meta.appendChild(el("span", { class: "tag" }, ext(f.name).toUpperCase() || "FILE"));
+        a.appendChild(meta);
+        const li = el("li");
+        li.appendChild(a);
+        ul.appendChild(li);
       });
 
       const main = document.getElementById("projects");
       main.textContent = "";
-
-      cats.forEach(cat => {
-        const section = el("section");
-        section.appendChild(el("h2", {}, cat));
-        const ul = el("ul");
-        groups[cat].sort((a, b) => a.title.localeCompare(b.title)).forEach(f => {
-          const a = el("a", { class: "file", href: encodeURIComponent(f.name), download: "" });
-          a.appendChild(el("span", { class: "name" }, f.title));
-          const meta = el("span", { class: "meta" }, fmtSize(f.size));
-          meta.appendChild(el("span", { class: "tag" }, ext(f.name).toUpperCase() || "FILE"));
-          a.appendChild(meta);
-          const li = el("li");
-          li.appendChild(a);
-          ul.appendChild(li);
-        });
-        section.appendChild(ul);
-        main.appendChild(section);
-      });
+      main.appendChild(ul);
     }
 
     // Show the known files immediately, then replace with the live list from GitHub.
-    render(Object.keys(KNOWN).map(name => ({ name })));
+    render(ORDER.map(name => ({ name })));
 
     fetch("https://api.github.com/repos/" + REPO + "/contents")
       .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
